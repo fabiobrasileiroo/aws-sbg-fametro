@@ -165,7 +165,7 @@
     "cronograma": [
       {
         "hora": "14:00",
-        "duracao": "10 min",
+        "duracao": "20 min",
         "titulo": "Abertura Oficial & Boas-vindas",
         "tituloEn": "Official Opening & Welcome",
         "descricao": "Apresentação do AWS Student Builder Group da Fametro e introdução dos palestrantes.",
@@ -175,7 +175,7 @@
         "cor": "purple"
       },
       {
-        "hora": "14:10",
+        "hora": "14:20",
         "duracao": "55 min",
         "palestrante": "Josilene Silva",
         "titulo": "Palestra 1: Josilene Silva",
@@ -189,7 +189,7 @@
         "cor": "blue"
       },
       {
-        "hora": "15:05",
+        "hora": "15:15",
         "duracao": "10 min",
         "titulo": "Intervalo / Coffee Break Virtual",
         "tituloEn": "Break / Virtual Coffee",
@@ -200,7 +200,7 @@
         "cor": "green"
       },
       {
-        "hora": "15:15",
+        "hora": "15:25",
         "duracao": "55 min",
         "palestrante": "Guga na Nuvem",
         "titulo": "Palestra 2: Guga na Nuvem",
@@ -214,8 +214,8 @@
         "cor": "orange"
       },
       {
-        "hora": "16:10",
-        "duracao": "35 min",
+        "hora": "16:20",
+        "duracao": "25 min",
         "titulo": "Roda de Conversa & Perguntas do Público",
         "tituloEn": "Open Roundtable & Audience Q&A",
         "descricao": "Bate-papo aberto entre os 3 com perguntas e respostas ao vivo no chat.",
@@ -386,7 +386,7 @@
       "descricao": "Encontro online com Guga na Nuvem (Golden Jacket) e Josilene Silva: bate-papo aberto sobre carreira, rotina de estudos e certificações AWS.",
       "tituloEn": "Roundtable: Cloud, Career and AWS Certifications",
       "descricaoEn": "Online meetup featuring Guga na Nuvem (Golden Jacket) and Josilene Silva: open roundtable on cloud careers, study routines, and AWS certifications.",
-      "slides": 17
+      "slides": 18
     }
   ],
   "fotos": {

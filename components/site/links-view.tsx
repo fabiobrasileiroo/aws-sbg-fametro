@@ -2,7 +2,9 @@
 import {
   ArrowSquareOutIcon,
   CalendarDotsIcon,
+  CertificateIcon,
   DeviceMobileIcon,
+  GraduationCapIcon,
   HouseIcon,
   InstagramLogoIcon,
   LinkedinLogoIcon,
@@ -129,6 +131,30 @@ export function LinksView({ locale }: LinksViewProps) {
       highlight: false,
       color: "purple",
       external: false,
+    },
+    {
+      title: isEn ? "AWS Builder Center • Student Rewards" : "AWS Builder Center • Student Rewards",
+      subtitle: isEn
+        ? "Verified students get 12 months of Skill Builder Premium for free"
+        : "Estudante verificado ganha 12 meses de Skill Builder Premium grátis",
+      url: "https://builder.aws.com/student-rewards",
+      badge: isEn ? "Free account" : "Conta grátis",
+      icon: GraduationCapIcon,
+      highlight: false,
+      color: "orange",
+      external: true,
+    },
+    {
+      title: "AWS Skill Builder",
+      subtitle: isEn
+        ? "Courses, labs and certification prep (same AWS Builder ID)"
+        : "Cursos, labs e preparatório para certificação (mesmo AWS Builder ID)",
+      url: "https://skillbuilder.aws/",
+      badge: isEn ? "Courses" : "Cursos",
+      icon: CertificateIcon,
+      highlight: false,
+      color: "green",
+      external: true,
     },
     {
       title: isEn ? "LinkedIn • Fábio Brasileiro" : "LinkedIn • Fábio Brasileiro",
