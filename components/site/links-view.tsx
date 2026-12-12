@@ -97,7 +97,19 @@ export function LinksView({ locale }: LinksViewProps) {
       external: true,
     },
     {
-      title: isEn ? "WhatsApp Community Group" : "Comunidade no WhatsApp",
+      title: isEn ? "Fametro Group on WhatsApp" : "Grupo da Fametro no WhatsApp",
+      subtitle: isEn
+        ? "Our student community: meetup links, notices and Q&A"
+        : "Nossa comunidade de estudantes: links dos encontros, avisos e dúvidas",
+      url: "https://chat.whatsapp.com/JNJnp9U2JWLJWv4wejFg0U",
+      badge: isEn ? "Our group" : "Nosso grupo",
+      icon: WhatsappLogoIcon,
+      highlight: false,
+      color: "green",
+      external: true,
+    },
+    {
+      title: isEn ? "AWS User Group Manaus on WhatsApp" : "AWS User Group Manaus no WhatsApp",
       subtitle: isEn
         ? "Study group, tech alerts and networking in Manaus"
         : "Grupo de estudos, avisos de eventos e networking em Manaus",
