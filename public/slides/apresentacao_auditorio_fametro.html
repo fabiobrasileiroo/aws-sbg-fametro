@@ -269,33 +269,29 @@ a.ext { color:var(--blue); text-decoration:underline; text-underline-offset:4px;
 [data-theme="contrast-light"] .step-num { background:#000; color:#FFF; }
 
 /* ---------- barra de controle ---------- */
-.controls { position:fixed; left:0; right:0; bottom:0; height:46px; display:flex; align-items:center; gap:6px; padding:0 12px; background:#0B0F14; border-top:1px solid #2A3340; z-index:20; }
-.controls button { font:600 13px/1 var(--font-body); color:#FFF; background:#1E2733; border:1px solid #4A5566; min-height:32px; min-width:32px; padding:0 10px; border-radius:4px; cursor:pointer; }
+.controls { position:fixed; left:0; right:0; bottom:0; height:64px; display:flex; align-items:center; gap:8px; padding:0 16px; background:#0B0F14; border-top:1px solid #2A3340; z-index:20; }
+.controls button { font:600 16px/1 var(--font-body); color:#FFF; background:#1E2733; border:1px solid #4A5566; min-height:44px; min-width:44px; padding:0 14px; cursor:pointer; }
 .controls button:hover { background:#2A3544; }
 .controls button[aria-pressed="true"] { background:#FF9900; color:#000; border-color:#FF9900; }
-.controls .count { font:500 14px var(--font-display); color:#FFF; margin:0 6px; min-width:70px; text-align:center; }
+.controls .count { font:500 16px var(--font-display); color:#FFF; margin:0 8px; min-width:80px; text-align:center; }
 .controls .spacer { flex:1; }
 /* telas estreitas (celular, slide embutido): barra compacta, sem quebrar o texto dos botões */
 @media (max-width: 1400px) {
-  .controls { gap:4px; padding:0 6px; overflow-x:auto; scrollbar-width:thin; }
-  .controls button { white-space:nowrap; padding:0 8px; font-size:12px; min-height:30px; flex:none; }
+  .controls { gap:6px; padding:0 8px; overflow-x:auto; scrollbar-width:thin; }
+  .controls button { white-space:nowrap; padding:0 10px; font-size:14px; flex:none; }
   .controls kbd { display:none; }
-  .controls .count { min-width:54px; margin:0 2px; flex:none; font-size:12px; }
+  .controls .count { min-width:64px; margin:0 4px; flex:none; }
 }
 .controls { transition:transform .25s ease, opacity .25s ease; }
-.is-fullscreen .controls { transform:translateY(100%); opacity:0; }
-body.hide-controls .controls { transform:translateY(100%) !important; opacity:0 !important; pointer-events:none; }
-.is-fullscreen.show-controls:not(.hide-controls) .controls, .is-fullscreen:not(.hide-controls) .controls:focus-within { transform:none; opacity:1; }
+/* com mouse (ou em tela cheia) a barra fica escondida e o slide ocupa a tela toda; volta com o mouse na borda
+   de baixo ou com foco do teclado (só :focus-visible: o clique não prende a barra aberta) */
+.autohide .viewport { inset:0; }
+.autohide .controls { transform:translateY(100%); opacity:0; }
+.autohide.show-controls .controls, .autohide .controls:has(:focus-visible) { transform:none; opacity:1; }
 .is-fullscreen.hide-cursor, .is-fullscreen.hide-cursor * { cursor:none; }
 @media (prefers-reduced-motion: reduce) { .controls { transition:none; } }
-.controls kbd { font:600 11px var(--font-display); border:1px solid currentColor; padding:1px 4px; margin-left:4px; opacity:.85; }
-.progress { position:fixed; left:0; bottom:46px; height:3px; background:#FF9900; z-index:21; width:0; transition:width .3s; }
-body.hide-controls .progress, .is-fullscreen .progress { bottom:0; }
-.btn-unhide { display:none; position:fixed; bottom:8px; right:12px; z-index:25; background:#1E2733; color:#FFF; border:1px solid #4A5566; border-radius:4px; padding:6px 12px; font:600 13px/1 var(--font-body); cursor:pointer; }
-body.hide-controls .btn-unhide { display:flex; align-items:center; gap:6px; }
-.btn-unhide:hover, .btn-unhide:focus { background:#2A3544; }
-[data-theme="contrast-dark"] .btn-unhide { background:#000; color:#FFF; border:1px solid #FFF; }
-[data-theme="contrast-light"] .btn-unhide { background:#000; color:#FFF; border:1px solid #000; }
+.controls kbd { font:600 13px var(--font-display); border:1px solid currentColor; padding:1px 5px; margin-left:6px; opacity:.85; }
+.progress { position:fixed; left:0; bottom:0; height:4px; background:#FF9900; z-index:21; width:0; transition:width .3s; }
 
 /* ---------- painéis ---------- */
 .panel { position:fixed; z-index:30; background:#111821; color:#FFF; border:1px solid #4A5566; padding:24px; max-height:calc(100vh - 120px); overflow:auto; }
@@ -492,9 +488,7 @@ body.hide-controls .btn-unhide { display:flex; align-items:center; gap:6px; }
   <button type="button" id="btn-full">Tela cheia<kbd aria-hidden="true">F</kbd></button>
   <button type="button" id="btn-print">Imprimir / PDF<kbd aria-hidden="true">P</kbd></button>
   <button type="button" id="btn-help" aria-controls="help" aria-expanded="false">Ajuda<kbd aria-hidden="true">?</kbd></button>
-  <button type="button" id="btn-hide">Ocultar<kbd aria-hidden="true">H</kbd></button>
 </nav>
-<button type="button" id="btn-unhide" class="btn-unhide">Mostrar controles<kbd aria-hidden="true">H</kbd></button>
 <section class="panel panel--notes" id="notes" role="region" aria-labelledby="notes-h" hidden>
   <button type="button" class="close" aria-label="Fechar notas">Fechar</button>
   <h2 id="notes-h">Notas do orador</h2>
@@ -513,13 +507,12 @@ body.hide-controls .btn-unhide { display:flex; align-items:center; gap:6px; }
     <tbody>
       <tr><td>&#8592; &#8594; / Page Up / Page Down / Espaço</td><td>Navegar entre slides</td></tr>
       <tr><td>Home / End</td><td>Primeiro / último slide</td></tr>
-      <tr><td>F</td><td>Tela cheia</td></tr><tr><td>H</td><td>Ocultar / mostrar barra de controles</td></tr>
-      <tr><td>N</td><td>Notas do orador</td></tr>
+      <tr><td>F</td><td>Tela cheia</td></tr><tr><td>N</td><td>Notas do orador</td></tr>
       <tr><td>O</td><td>Visão geral</td></tr><tr><td>T</td><td>Alternar tema (AWS / alto contraste escuro / claro)</td></tr>
       <tr><td>P</td><td>Imprimir ou salvar PDF</td></tr><tr><td>Esc</td><td>Fechar painéis</td></tr>
     </tbody>
   </table>
-  <label><input type="checkbox" id="single-keys" checked> Ativar atalhos de tecla única (F, H, N, O, T, P, ?)</label>
+  <label><input type="checkbox" id="single-keys" checked> Ativar atalhos de tecla única (F, N, O, T, P, ?)</label>
 </section>
 <div id="live" class="sr-only live" aria-live="polite" aria-atomic="true"></div>
 <script>
@@ -542,7 +535,7 @@ body.hide-controls .btn-unhide { display:flex; align-items:center; gap:6px; }
   let lastFocus = null;
 
   function fit() {
-    const bar = document.body.classList.contains('is-fullscreen') ? 0 : 64;
+    const bar = document.body.classList.contains('autohide') ? 0 : 64;
     const vw = window.innerWidth, vh = window.innerHeight - bar;
     deck.style.setProperty('--scale', Math.min(vw / 1920, vh / 1080));
   }
@@ -618,15 +611,23 @@ body.hide-controls .btn-unhide { display:flex; align-items:center; gap:6px; }
     ['keydown', 'pointerdown'].forEach(ev => document.addEventListener(ev, e => { if (timer && e.target !== btn) set(false); }, true));
     set(true);
   }
-  // tela cheia: slide ocupa a tela toda; a barra some e volta com o mouse perto da borda de baixo ou com foco do teclado
+  // com mouse, sempre; no toque, só em tela cheia: o slide ocupa a tela toda e a barra some, voltando
+  // com o mouse perto da borda de baixo ou com foco do teclado. No celular (sem hover) a barra fica fixa.
+  const temMouse = matchMedia('(hover: hover) and (pointer: fine)');
+  const autohide = () => {
+    document.body.classList.toggle('autohide', temMouse.matches || !!document.fullscreenElement);
+    fit();
+  };
+  temMouse.addEventListener?.('change', autohide);
+  autohide();
   let idle;
   document.addEventListener('fullscreenchange', () => {
     document.body.classList.toggle('is-fullscreen', !!document.fullscreenElement);
     document.body.classList.remove('show-controls', 'hide-cursor');
-    fit();
+    autohide();
   });
   document.addEventListener('mousemove', e => {
-    if (!document.body.classList.contains('is-fullscreen')) return;
+    if (!document.body.classList.contains('autohide')) return;
     document.body.classList.toggle('show-controls', e.clientY > window.innerHeight - 96);
     document.body.classList.remove('hide-cursor');
     clearTimeout(idle);

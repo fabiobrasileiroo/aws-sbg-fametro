@@ -283,13 +283,15 @@ a.ext { color:var(--blue); text-decoration:underline; text-underline-offset:4px;
   .controls .count { min-width:64px; margin:0 4px; flex:none; }
 }
 .controls { transition:transform .25s ease, opacity .25s ease; }
-.is-fullscreen .viewport { inset:0; }
-.is-fullscreen .controls { transform:translateY(100%); opacity:0; }
-.is-fullscreen.show-controls .controls, .is-fullscreen .controls:focus-within { transform:none; opacity:1; }
+/* com mouse (ou em tela cheia) a barra fica escondida e o slide ocupa a tela toda; volta com o mouse na borda
+   de baixo ou com foco do teclado (só :focus-visible: o clique não prende a barra aberta) */
+.autohide .viewport { inset:0; }
+.autohide .controls { transform:translateY(100%); opacity:0; }
+.autohide.show-controls .controls, .autohide .controls:has(:focus-visible) { transform:none; opacity:1; }
 .is-fullscreen.hide-cursor, .is-fullscreen.hide-cursor * { cursor:none; }
 @media (prefers-reduced-motion: reduce) { .controls { transition:none; } }
 .controls kbd { font:600 13px var(--font-display); border:1px solid currentColor; padding:1px 5px; margin-left:6px; opacity:.85; }
-.progress { position:fixed; left:0; bottom:64px; height:4px; background:#FF9900; z-index:21; width:0; transition:width .3s; }
+.progress { position:fixed; left:0; bottom:0; height:4px; background:#FF9900; z-index:21; width:0; transition:width .3s; }
 
 /* ---------- painéis ---------- */
 .panel { position:fixed; z-index:30; background:#111821; color:#FFF; border:1px solid #4A5566; padding:24px; max-height:calc(100vh - 120px); overflow:auto; }
@@ -495,7 +497,7 @@ a.ext { color:var(--blue); text-decoration:underline; text-underline-offset:4px;
   let lastFocus = null;
 
   function fit() {
-    const bar = document.body.classList.contains('is-fullscreen') ? 0 : 64;
+    const bar = document.body.classList.contains('autohide') ? 0 : 64;
     const vw = window.innerWidth, vh = window.innerHeight - bar;
     deck.style.setProperty('--scale', Math.min(vw / 1920, vh / 1080));
   }
@@ -571,15 +573,23 @@ a.ext { color:var(--blue); text-decoration:underline; text-underline-offset:4px;
     ['keydown', 'pointerdown'].forEach(ev => document.addEventListener(ev, e => { if (timer && e.target !== btn) set(false); }, true));
     set(true);
   }
-  // tela cheia: slide ocupa a tela toda; a barra some e volta com o mouse perto da borda de baixo ou com foco do teclado
+  // com mouse, sempre; no toque, só em tela cheia: o slide ocupa a tela toda e a barra some, voltando
+  // com o mouse perto da borda de baixo ou com foco do teclado. No celular (sem hover) a barra fica fixa.
+  const temMouse = matchMedia('(hover: hover) and (pointer: fine)');
+  const autohide = () => {
+    document.body.classList.toggle('autohide', temMouse.matches || !!document.fullscreenElement);
+    fit();
+  };
+  temMouse.addEventListener?.('change', autohide);
+  autohide();
   let idle;
   document.addEventListener('fullscreenchange', () => {
     document.body.classList.toggle('is-fullscreen', !!document.fullscreenElement);
     document.body.classList.remove('show-controls', 'hide-cursor');
-    fit();
+    autohide();
   });
   document.addEventListener('mousemove', e => {
-    if (!document.body.classList.contains('is-fullscreen')) return;
+    if (!document.body.classList.contains('autohide')) return;
     document.body.classList.toggle('show-controls', e.clientY > window.innerHeight - 96);
     document.body.classList.remove('hide-cursor');
     clearTimeout(idle);
