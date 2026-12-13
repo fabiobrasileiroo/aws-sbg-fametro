@@ -8,6 +8,7 @@ import {
   HouseIcon,
   InstagramLogoIcon,
   LinkedinLogoIcon,
+  PresentationChartIcon,
   WhatsappLogoIcon,
 } from "@phosphor-icons/react/ssr"
 
@@ -143,6 +144,18 @@ export function LinksView({ locale }: LinksViewProps) {
       highlight: false,
       color: "purple",
       external: false,
+    },
+    {
+      title: isEn ? "Introduction to AWS · Josilene Silva (Dec 12)" : "Introdução à AWS · Josilene Silva (12/12)",
+      subtitle: isEn
+        ? "Slides from Josi's talk (PDF, in Portuguese): cloud, regions, services, security and the exam"
+        : "Slides da palestra da Josi (PDF): nuvem, regiões, serviços, segurança e a prova",
+      url: asset("/materiais/introducao-a-aws-josilene-silva.pdf"),
+      badge: "PDF",
+      icon: PresentationChartIcon,
+      highlight: false,
+      color: "pink",
+      external: true,
     },
     {
       title: isEn ? "AWS Builder Center • Student Rewards" : "AWS Builder Center • Student Rewards",
