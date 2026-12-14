@@ -523,7 +523,8 @@ a.ext { color:var(--blue); text-decoration:underline; text-underline-offset:4px;
     progress.style.width = `${((current + 1) / total) * 100}%`;
     notesBody.textContent = s.querySelector('template.notes').content.textContent.trim() || 'Sem notas para este slide.';
     document.querySelectorAll('.overview-grid button').forEach((b, k) => b.setAttribute('aria-current', k === current ? 'true' : 'false'));
-    if (location.hash !== `#${current + 1}`) history.replaceState(null, '', `#${current + 1}`);
+    // dentro de iframes com srcdoc (prévias de chat, por exemplo) o navegador bloqueia mexer na URL
+    if (location.hash !== `#${current + 1}`) { try { history.replaceState(null, '', `#${current + 1}`); } catch (e) {} }
     if (announce) live.textContent = `Slide ${current + 1} de ${total}: ${titleOf(s)}`;
     document.dispatchEvent(new CustomEvent('sbg:slide', { detail: { slide: s } }));
   }
