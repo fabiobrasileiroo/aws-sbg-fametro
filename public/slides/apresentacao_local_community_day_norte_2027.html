@@ -79,6 +79,10 @@ html, body {
   overflow: hidden;
   touch-action: pan-y;
 }
+:fullscreen .viewport,
+html.is-fullscreen .viewport {
+  inset: 0;
+}
 
 .deck {
   position: absolute;
@@ -770,17 +774,52 @@ html, body {
   background: #FFFFFF;
 }
 
-/* ---- Interactive Swiss Tick-Ruler (inspiração x.com @flxrnc) ---- */
-.ruler {
+/* ---- Bottom Chrome Dock (auto-hide em tela cheia, aparece ao passar o mouse embaixo) ---- */
+.chrome-dock {
   position: fixed;
   left: 0;
   right: 0;
-  bottom: 56px;
+  bottom: 0;
+  z-index: 25;
+  transition: transform 220ms var(--arrive), opacity 180ms ease-out;
+}
+.fs-hover-zone {
+  display: none;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 28px;
+  z-index: 24;
+  background: transparent;
+}
+:fullscreen .fs-hover-zone,
+html.is-fullscreen .fs-hover-zone {
+  display: block;
+}
+:fullscreen .chrome-dock,
+html.is-fullscreen .chrome-dock {
+  transform: translateY(100%);
+  opacity: 0;
+  pointer-events: none;
+}
+:fullscreen.chrome-reveal .chrome-dock,
+html.is-fullscreen.chrome-reveal .chrome-dock,
+:fullscreen .chrome-dock:hover,
+html.is-fullscreen .chrome-dock:hover,
+:fullscreen .chrome-dock:focus-within,
+html.is-fullscreen .chrome-dock:focus-within {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ---- Interactive Swiss Tick-Ruler (inspiração x.com @flxrnc) ---- */
+.ruler {
   height: 28px;
   background: #000000;
   border-top: 1px solid rgba(255, 255, 255, 0.2);
   display: grid;
-  z-index: 21;
 }
 .ruler button {
   position: relative;
@@ -803,10 +842,6 @@ html, body {
 
 /* ---- Controls Bar ---- */
 .controls {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
   height: 56px;
   display: flex;
   align-items: center;
@@ -814,7 +849,6 @@ html, body {
   padding: 0 16px;
   background: #000000;
   border-top: 1px solid rgba(255, 255, 255, 0.22);
-  z-index: 20;
   overflow-x: auto;
 }
 .controls button {
@@ -889,14 +923,14 @@ html, body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .controls button, .ruler button { transition: none; }
+  .controls button, .ruler button, .chrome-dock { transition: none; }
 }
 
 /* ---- Print / PDF: 1 slide per page 1920x1080 ---- */
 @page { size: 1920px 1080px; margin: 0; }
 @media print {
   html, body { overflow: visible; height: auto; background: none; }
-  .controls, .ruler, .panel, .skip, .sr-only { display: none !important; }
+  .chrome-dock, .fs-hover-zone, .controls, .ruler, .panel, .skip, .sr-only { display: none !important; }
   .viewport { position: static; display: block; }
   .deck { position: static; transform: none !important; width: auto; height: auto; }
   .slide, .slide:not(.is-active) {
@@ -1265,22 +1299,25 @@ html, body {
             </div>
             </section></div>
 </main>
-<nav class="ruler" aria-label="Régua de slides" style="grid-template-columns:repeat(10, 1fr)">
-  <button type="button" aria-label="Ir para slide 01: AWS Community Day Brasil 2027 Norte">01</button><button type="button" aria-label="Ir para slide 02: De Belém para Manaus em 2027">02</button><button type="button" aria-label="Ir para slide 03: Alinhamento inicial feito na Fametro">03</button><button type="button" aria-label="Ir para slide 04: Auditório Dr. Wellington Lins (1º andar)">04</button><button type="button" aria-label="Ir para slide 05: Ativação AWS já testada no auditório">05</button><button type="button" aria-label="Ir para slide 06: Laboratórios distribuídos em três pavimentos">06</button><button type="button" aria-label="Ir para slide 07: Hall de entrada e circulação entre unidades">07</button><button type="button" aria-label="Ir para slide 08: Como o Community Day funciona no campus">08</button><button type="button" aria-label="Ir para slide 09: Operação conjunta em Manaus">09</button><button type="button" aria-label="Ir para slide 10: Próximos passos com a AWS">10</button>
-</nav>
-<nav class="controls" aria-label="Controles da apresentação">
-  <button id="btn-prev" type="button" aria-label="Slide anterior">Anterior</button>
-  <span id="count" class="count">01 / 10</span>
-  <button id="btn-next" type="button" aria-label="Próximo slide">Próximo</button>
-  <span class="spacer"></span>
-  <button id="btn-overview" type="button" aria-pressed="false">Visão geral (O)</button>
-  <button id="btn-notes" type="button" aria-pressed="false">Notas (N)</button>
-  <button id="btn-theme" type="button">Contraste (T)</button>
-  <button id="btn-motion" type="button" aria-pressed="true">Motion: on</button>
-  <button id="btn-keys" type="button" aria-pressed="true">Atalhos: on</button>
-  <button id="btn-fs" type="button">Tela cheia</button>
-  <button id="btn-print" type="button">Imprimir PDF</button>
-</nav>
+<div id="fs-hover-zone" class="fs-hover-zone" aria-hidden="true"></div>
+<div id="chrome-dock" class="chrome-dock">
+  <nav class="ruler" aria-label="Régua de slides" style="grid-template-columns:repeat(10, 1fr)">
+    <button type="button" aria-label="Ir para slide 01: AWS Community Day Brasil 2027 Norte">01</button><button type="button" aria-label="Ir para slide 02: De Belém para Manaus em 2027">02</button><button type="button" aria-label="Ir para slide 03: Alinhamento inicial feito na Fametro">03</button><button type="button" aria-label="Ir para slide 04: Auditório Dr. Wellington Lins (1º andar)">04</button><button type="button" aria-label="Ir para slide 05: Ativação AWS já testada no auditório">05</button><button type="button" aria-label="Ir para slide 06: Laboratórios distribuídos em três pavimentos">06</button><button type="button" aria-label="Ir para slide 07: Hall de entrada e circulação entre unidades">07</button><button type="button" aria-label="Ir para slide 08: Como o Community Day funciona no campus">08</button><button type="button" aria-label="Ir para slide 09: Operação conjunta em Manaus">09</button><button type="button" aria-label="Ir para slide 10: Próximos passos com a AWS">10</button>
+  </nav>
+  <nav class="controls" aria-label="Controles da apresentação">
+    <button id="btn-prev" type="button" aria-label="Slide anterior">Anterior</button>
+    <span id="count" class="count">01 / 10</span>
+    <button id="btn-next" type="button" aria-label="Próximo slide">Próximo</button>
+    <span class="spacer"></span>
+    <button id="btn-overview" type="button" aria-pressed="false">Visão geral (O)</button>
+    <button id="btn-notes" type="button" aria-pressed="false">Notas (N)</button>
+    <button id="btn-theme" type="button">Contraste (T)</button>
+    <button id="btn-motion" type="button" aria-pressed="true">Motion: on</button>
+    <button id="btn-keys" type="button" aria-pressed="true">Atalhos: on</button>
+    <button id="btn-fs" type="button" aria-pressed="false">Tela cheia (F)</button>
+    <button id="btn-print" type="button">Imprimir PDF</button>
+  </nav>
+</div>
 <aside id="panel-notes" class="panel panel--notes" role="dialog" aria-label="Notas do apresentador" hidden>
   <button class="close" type="button" data-close>Fechar</button>
   <h2>Notas do apresentador</h2>
@@ -1308,6 +1345,9 @@ html, body {
   const btnTheme = document.getElementById('btn-theme');
   const btnMotion = document.getElementById('btn-motion');
   const btnKeys = document.getElementById('btn-keys');
+  const btnFs = document.getElementById('btn-fs');
+  const chromeDock = document.getElementById('chrome-dock');
+  const hoverZone = document.getElementById('fs-hover-zone');
   const rulerBtns = Array.from(document.querySelectorAll('.ruler button'));
   const overviewBtns = Array.from(document.querySelectorAll('.overview-grid button'));
   const themes = ['aws', 'contrast-dark', 'contrast-light'];
@@ -1315,6 +1355,58 @@ html, body {
   let current = 0;
   let singleKeys = true;
   let motionOn = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let hideDockTimer = null;
+  let pointerInsideDock = false;
+
+  function isFullscreenNow() {
+    if (document.fullscreenElement || document.webkitFullscreenElement) return true;
+    if (navigator.webdriver) return false;
+    return Boolean(
+      window.top === window.self &&
+      window.screen &&
+      window.innerHeight >= window.screen.height &&
+      window.innerWidth >= window.screen.width &&
+      window.outerHeight === window.innerHeight
+    );
+  }
+
+  function showDock(temporary = true) {
+    if (hideDockTimer) {
+      clearTimeout(hideDockTimer);
+      hideDockTimer = null;
+    }
+    document.documentElement.classList.add('chrome-reveal');
+    if (temporary && !pointerInsideDock && notesPanel.hidden && overviewPanel.hidden) {
+      hideDockTimer = window.setTimeout(() => {
+        if (!pointerInsideDock && notesPanel.hidden && overviewPanel.hidden) {
+          document.documentElement.classList.remove('chrome-reveal');
+        }
+      }, 1200);
+    }
+  }
+
+  function hideDockSoon(delay = 900) {
+    if (hideDockTimer) clearTimeout(hideDockTimer);
+    hideDockTimer = window.setTimeout(() => {
+      if (!pointerInsideDock && notesPanel.hidden && overviewPanel.hidden) {
+        document.documentElement.classList.remove('chrome-reveal');
+      }
+    }, delay);
+  }
+
+  function syncFullscreen() {
+    const fs = isFullscreenNow();
+    document.documentElement.classList.toggle('is-fullscreen', fs);
+    btnFs.setAttribute('aria-pressed', String(fs));
+    btnFs.textContent = fs ? 'Sair tela cheia (F)' : 'Tela cheia (F)';
+    if (!fs) {
+      if (hideDockTimer) clearTimeout(hideDockTimer);
+      document.documentElement.classList.remove('chrome-reveal');
+    } else {
+      document.documentElement.classList.remove('chrome-reveal');
+    }
+    requestAnimationFrame(fit);
+  }
 
   function syncMotion() {
     document.documentElement.dataset.motion = motionOn ? 'on' : 'off';
@@ -1380,10 +1472,34 @@ html, body {
     btnKeys.setAttribute('aria-pressed', String(singleKeys));
     btnKeys.textContent = singleKeys ? 'Atalhos: on' : 'Atalhos: off';
   });
-  document.getElementById('btn-fs').addEventListener('click', () => {
-    if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
-    else document.exitFullscreen?.();
+  btnFs.addEventListener('click', () => {
+    if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+      (document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen)?.call(document.documentElement);
+    } else {
+      (document.exitFullscreen || document.webkitExitFullscreen)?.call(document);
+    }
   });
+  chromeDock.addEventListener('pointerenter', () => {
+    pointerInsideDock = true;
+    if (isFullscreenNow()) showDock(false);
+  });
+  chromeDock.addEventListener('pointerleave', () => {
+    pointerInsideDock = false;
+    if (isFullscreenNow()) hideDockSoon(700);
+  });
+  hoverZone.addEventListener('pointerenter', () => {
+    if (isFullscreenNow()) showDock(true);
+  });
+  window.addEventListener('pointermove', (e) => {
+    if (!isFullscreenNow()) return;
+    if (e.clientY >= window.innerHeight - 96) {
+      showDock(true);
+    } else if (!pointerInsideDock && document.documentElement.classList.contains('chrome-reveal')) {
+      hideDockSoon(600);
+    }
+  }, { passive: true });
+  document.addEventListener('fullscreenchange', syncFullscreen);
+  document.addEventListener('webkitfullscreenchange', syncFullscreen);
   document.getElementById('btn-print').addEventListener('click', () => window.print());
   document.querySelectorAll('[data-close]').forEach((b) =>
     b.addEventListener('click', () => {
@@ -1426,6 +1542,7 @@ html, body {
       if (e.key.toLowerCase() === 'n') togglePanel(notesPanel, btnNotes);
       else if (e.key.toLowerCase() === 'o') togglePanel(overviewPanel, btnOverview);
       else if (e.key.toLowerCase() === 't') btnTheme.click();
+      else if (e.key.toLowerCase() === 'f') btnFs.click();
     }
   });
 
@@ -1434,8 +1551,12 @@ html, body {
     if (Number.isFinite(n)) go(n - 1, false);
   });
 
-  window.addEventListener('resize', fit);
+  window.addEventListener('resize', () => {
+    syncFullscreen();
+    fit();
+  });
   syncMotion();
+  syncFullscreen();
   fit();
   const hashNum = parseInt(location.hash.replace('#', ''), 10);
   go(Number.isFinite(hashNum) ? hashNum - 1 : 0, false);
