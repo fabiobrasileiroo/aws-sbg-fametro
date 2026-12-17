@@ -28,7 +28,7 @@ function LanguageSwitch({ locale, className }: { locale: Locale; className?: str
           }}
           className={cn(
             buttonVariants({ variant: l === locale ? "default" : "ghost", size: "sm" }),
-            "min-w-10 uppercase"
+            "min-w-8 px-2 uppercase sm:min-w-10 sm:px-3"
           )}
         >
           <span aria-hidden="true">{l}</span>
@@ -61,13 +61,13 @@ export function SiteHeader({ locale }: { locale: Locale }) {
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-background">
-      <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-6">
-        <a href="#inicio" className="flex min-w-0 items-center gap-3">
+      <div className="mx-auto flex h-14 max-w-6xl items-center gap-2 px-4 sm:h-16 sm:gap-3 sm:px-6">
+        <a href="#inicio" className="flex min-w-0 items-center gap-2 sm:gap-3">
           <span className="flex shrink-0 border border-line">
-            <AwsMarkSquare className="size-8" />
-            <AwsCheckerboard5x5 className="size-8" />
+            <AwsMarkSquare className="size-7 sm:size-8" />
+            <AwsCheckerboard5x5 className="size-7 sm:size-8" />
           </span>
-          <span className="truncate font-heading text-sm font-normal text-foreground">
+          <span className="truncate font-heading text-xs font-normal text-foreground sm:text-sm">
             {t.header.brand}
           </span>
         </a>
@@ -92,7 +92,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
             })}
           </ul>
         </nav>
-        <div className="ml-auto flex shrink-0 items-center gap-2 xl:ml-0">
+        <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2 xl:ml-0">
           <ThemeToggle locale={locale} />
           <LanguageSwitch locale={locale} />
         </div>
@@ -107,7 +107,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
         </a>
         <Sheet>
           <SheetTrigger
-            className={cn(buttonVariants({ variant: "outline", size: "icon" }), "shrink-0 xl:hidden")}
+            className={cn(buttonVariants({ variant: "outline", size: "icon-sm" }), "shrink-0 sm:size-9 xl:hidden")}
             aria-label={t.header.openMenu}
           >
             <ListIcon />

@@ -145,15 +145,16 @@ export function LinksView({ locale }: LinksViewProps) {
   ]
 
   return (
-    <div className="min-h-screen w-full bg-background bg-builder-grid px-4 py-10 text-foreground sm:py-16">
-      <main className="mx-auto flex max-w-xl flex-col border border-line bg-background">
+    <div className="min-h-screen w-full bg-background bg-builder-grid px-3 py-6 text-foreground sm:px-4 sm:py-16">
+      <main className="mx-auto flex max-w-xl min-w-0 flex-col border border-line bg-background">
         {/* Topo arquitetônico */}
-        <header className="flex flex-col gap-6 border-b border-line p-6 sm:p-8">
-          <div className="flex items-center justify-between gap-3">
+        <header className="flex flex-col gap-5 border-b border-line p-4 sm:gap-6 sm:p-8">
+          <div className="flex items-center justify-between gap-2 sm:gap-3">
             <AwsLockupBar
-              program="Student Builder Group"
+              program="Student Builder"
               location="Fametro"
               locationColor="purple"
+              className="min-w-0"
             />
             <div className="flex shrink-0 items-center gap-2">
               <ThemeToggle locale={locale} />
@@ -221,8 +222,8 @@ export function LinksView({ locale }: LinksViewProps) {
                   rel={item.external ? "noopener noreferrer" : undefined}
                   className={
                     item.highlight
-                      ? "flex items-center justify-between gap-4 bg-primary px-6 py-4 text-primary-foreground transition-colors duration-150 hover:bg-[var(--primary-hover)]"
-                      : "flex items-center justify-between gap-4 bg-background px-6 py-4 text-foreground transition-colors duration-150 hover:bg-hover-surface hover:text-hover-accent"
+                      ? "flex items-center justify-between gap-3 bg-primary px-4 py-3.5 text-primary-foreground transition-colors duration-150 hover:bg-[var(--primary-hover)] sm:gap-4 sm:px-6 sm:py-4"
+                      : "flex items-center justify-between gap-3 bg-background px-4 py-3.5 text-foreground transition-colors duration-150 hover:bg-hover-surface hover:text-hover-accent sm:gap-4 sm:px-6 sm:py-4"
                   }
                 >
                   <div className="flex min-w-0 flex-col gap-0.5">
@@ -252,7 +253,7 @@ export function LinksView({ locale }: LinksViewProps) {
         </nav>
 
         {/* Rodapé */}
-        <footer className="flex flex-col items-start justify-between gap-3 border-t border-line bg-surface px-6 py-5 text-xs text-ink-muted sm:flex-row sm:items-center">
+        <footer className="flex flex-col items-start justify-between gap-3 border-t border-line bg-surface px-4 py-4 text-xs text-ink-muted sm:flex-row sm:items-center sm:px-6 sm:py-5">
           <p>AWS Student Builder Group · Centro Universitário Fametro</p>
           <a
             href={asset(isEn ? "/en/" : "/")}

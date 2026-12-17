@@ -222,19 +222,19 @@ export function AwsLockupBar({
   return (
     <div
       className={cn(
-        "inline-flex max-w-full items-stretch border border-line bg-background font-heading text-xs",
+        "inline-flex max-w-full flex-wrap items-stretch border border-line bg-background font-heading text-[11px] sm:flex-nowrap sm:text-xs",
         className
       )}
     >
       <div className="flex shrink-0 items-stretch">
-        <AwsMarkSquare className="size-8 sm:size-9" />
-        <AwsCheckerboard5x5 className="size-8 sm:size-9" />
+        <AwsMarkSquare className="size-7 sm:size-9" />
+        <AwsCheckerboard5x5 className="size-7 sm:size-9" />
       </div>
-      <span className="flex items-center whitespace-nowrap bg-primary px-2.5 py-1.5 text-primary-foreground sm:px-3">
+      <span className="flex flex-1 min-w-0 items-center whitespace-nowrap bg-primary px-2.5 py-1 text-primary-foreground sm:flex-none sm:px-3 sm:py-1.5">
         {program}
       </span>
       <span
-        className="flex items-center whitespace-nowrap px-2.5 py-1.5 text-black sm:px-3"
+        className="flex flex-1 min-w-0 items-center whitespace-nowrap px-2.5 py-1 text-black sm:flex-none sm:px-3 sm:py-1.5"
         style={{ backgroundColor: BUILDER_TEXT_BG[locationColor] }}
       >
         {location}

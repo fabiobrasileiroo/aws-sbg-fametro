@@ -30,7 +30,7 @@ export function DeckShowcase({ locale }: { locale: Locale }) {
             <li
               key={deck.arquivo}
               className={cn(
-                "builder-card flex flex-col justify-between gap-5 border-r border-b border-line p-6",
+                "builder-card flex min-w-0 flex-col justify-between gap-5 border-r border-b border-line p-5 sm:p-6",
                 isSelected ? "bg-hover-surface" : "bg-surface"
               )}
             >
@@ -88,7 +88,7 @@ export function DeckShowcase({ locale }: { locale: Locale }) {
         data-scroll-reveal=""
         className="swiss-frame border border-line bg-surface"
       >
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-6 py-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-3.5 sm:px-6 sm:py-4">
           <div className="flex min-w-0 items-baseline gap-3">
             <span className="font-heading text-sm text-foreground">
               {pick(locale, active.titulo, active.tituloEn)}
@@ -120,7 +120,7 @@ export function DeckShowcase({ locale }: { locale: Locale }) {
             className="size-full"
           />
         </div>
-        <div className="px-6 py-4">
+        <div className="px-4 py-3.5 sm:px-6 sm:py-4">
           <p className="font-heading text-xs text-ink-muted">{t.talks.remoteNote}</p>
         </div>
       </div>

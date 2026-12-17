@@ -25,12 +25,12 @@ export function WhoIsIt({
   return (
     <div
       data-scroll-reveal=""
-      className="who-card border border-line bg-surface p-6 sm:p-8"
+      className="who-card border border-line bg-surface p-4 sm:p-8"
       data-revealed={revelado || undefined}
     >
       <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
-        <div className="flex flex-col gap-3">
-          <h3 className="text-2xl text-foreground sm:text-3xl">
+        <div className="flex min-w-0 flex-col gap-3">
+          <h3 className="text-xl text-foreground sm:text-3xl">
             {revelado ? t.answer(local) : t.question}
           </h3>
           <div aria-live="polite" className="flex flex-col gap-1">

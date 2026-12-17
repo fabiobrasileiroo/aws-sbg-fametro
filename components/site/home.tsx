@@ -63,13 +63,13 @@ function Secao({
     <section
       id={id}
       aria-labelledby={`${id}-titulo`}
-      className={cn("scroll-mt-16 border-b border-line py-16 md:py-20", className)}
+      className={cn("scroll-mt-14 border-b border-line py-12 sm:scroll-mt-16 sm:py-16 md:py-20", className)}
     >
-      <div className="mx-auto flex max-w-6xl flex-col gap-8 px-6">
+      <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 sm:gap-8 sm:px-6">
         <h2
           id={`${id}-titulo`}
           data-scroll-reveal=""
-          className="text-3xl leading-tight text-foreground md:text-4xl"
+          className="text-2xl leading-tight text-foreground sm:text-3xl md:text-4xl"
         >
           {titulo}
         </h2>
@@ -106,8 +106,8 @@ export function HomePage({ locale }: { locale: Locale }) {
           aria-labelledby="inicio-titulo"
           className="border-b border-line bg-builder-grid"
         >
-          <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 py-16 md:grid-cols-[1.1fr_0.9fr] md:py-24">
-            <div className="hero-arrive flex flex-col gap-6">
+          <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-10 sm:gap-12 sm:px-6 sm:py-16 md:grid-cols-[1.1fr_0.9fr] md:py-24">
+            <div className="hero-arrive flex min-w-0 flex-col gap-5 sm:gap-6">
               <AwsLockupBar
                 program={t.hero.program}
                 location={t.hero.location}
@@ -116,19 +116,19 @@ export function HomePage({ locale }: { locale: Locale }) {
               />
               <h1
                 id="inicio-titulo"
-                className="text-4xl leading-[1.06] text-foreground sm:text-5xl lg:text-6xl"
+                className="text-3xl leading-[1.08] text-foreground sm:text-5xl lg:text-6xl"
               >
                 AWS Student Builder Group {t.hero.titleSuffix}
               </h1>
-              <p className="max-w-xl text-base leading-relaxed text-ink-secondary sm:text-lg">
+              <p className="max-w-xl text-sm leading-relaxed text-ink-secondary sm:text-lg">
                 {t.hero.lead}
               </p>
-              <div className="flex flex-wrap gap-3 pt-2">
+              <div className="flex flex-col gap-2.5 pt-1 sm:flex-row sm:flex-wrap sm:gap-3 sm:pt-2">
                 <a
                   href={site.builderInvite}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={buttonVariants({ size: "lg" })}
+                  className={cn(buttonVariants({ size: "lg" }), "w-full sm:w-auto")}
                 >
                   <span>{t.hero.createBuilderId}</span>
                   <ArrowSquareOutIcon aria-hidden="true" />
@@ -138,7 +138,7 @@ export function HomePage({ locale }: { locale: Locale }) {
                   href={site.meetup}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={buttonVariants({ size: "lg", variant: "outline" })}
+                  className={cn(buttonVariants({ size: "lg", variant: "outline" }), "w-full sm:w-auto")}
                 >
                   <span>{t.hero.joinMeetup}</span>
                   <ArrowSquareOutIcon aria-hidden="true" />
@@ -147,13 +147,13 @@ export function HomePage({ locale }: { locale: Locale }) {
               </div>
             </div>
 
-            <div className="hero-arrive-media flex flex-col border border-line bg-background">
+            <div className="hero-arrive-media flex min-w-0 flex-col border border-line bg-background">
               <TeaserVideo
                 src={asset("/video/teaser_aws_sbg_fametro.mp4")}
                 poster={asset(site.fotos.poster)}
                 label={t.hero.videoLabel}
               />
-              <div className="flex items-center justify-between gap-4 border-t border-line px-4 py-3 text-xs text-ink-secondary">
+              <div className="flex items-center justify-between gap-3 border-t border-line px-3.5 py-3 text-xs text-ink-secondary sm:gap-4 sm:px-4">
                 <span>
                   {t.hero.caption}{" "}
                   <a
@@ -178,9 +178,9 @@ export function HomePage({ locale }: { locale: Locale }) {
         <section
           id="builder-id"
           aria-labelledby="builder-id-titulo"
-          className="scroll-mt-16 border-b border-line bg-builder-dots py-16 md:py-20"
+          className="scroll-mt-14 border-b border-line bg-builder-dots py-12 sm:scroll-mt-16 sm:py-16 md:py-20"
         >
-          <div className="mx-auto max-w-6xl px-6">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <BuilderIdInvite locale={locale} />
           </div>
         </section>
@@ -200,7 +200,7 @@ export function HomePage({ locale }: { locale: Locale }) {
             {t.about.cards.map((card, i) => (
               <article
                 key={card.t}
-                className="builder-card flex flex-col gap-4 border-r border-b border-line bg-surface p-6"
+                className="builder-card flex min-w-0 flex-col gap-4 border-r border-b border-line bg-surface p-5 sm:p-6"
               >
                 <div className="flex items-center justify-between">
                   <h3 className="text-lg text-foreground">{card.t}</h3>
@@ -239,7 +239,7 @@ export function HomePage({ locale }: { locale: Locale }) {
             {site.fotos.galeriaFametro.map((foto) => (
               <figure
                 key={foto.src}
-                className="builder-card flex flex-col border-r border-b border-line bg-surface"
+                className="builder-card flex min-w-0 flex-col border-r border-b border-line bg-surface"
               >
                 <div className="parallax-frame aspect-[4/3] w-full">
                   <img
@@ -273,7 +273,7 @@ export function HomePage({ locale }: { locale: Locale }) {
             {site.instituicoes.map((inst) => (
               <li
                 key={inst.nome}
-                className="builder-card flex flex-col justify-between gap-6 border-r border-b border-line bg-surface p-6"
+                className="builder-card flex min-w-0 flex-col justify-between gap-5 border-r border-b border-line bg-surface p-5 sm:gap-6 sm:p-6"
               >
                 <div className="flex items-center gap-4">
                   {inst.logo && (
@@ -349,7 +349,7 @@ export function HomePage({ locale }: { locale: Locale }) {
                       {site.encontroOnline.convidados.map((c) => (
                         <div
                           key={c.nome}
-                          className="flex flex-col justify-between gap-6 border-r border-b border-line-subtle bg-background p-6"
+                          className="flex min-w-0 flex-col justify-between gap-6 border-r border-b border-line-subtle bg-background p-4 sm:p-6"
                         >
                           <div className="flex flex-col gap-4">
                             <div className="flex items-start gap-4">
@@ -533,7 +533,7 @@ export function HomePage({ locale }: { locale: Locale }) {
             {site.certificacoes.map((n, i) => (
               <article
                 key={n.nivel}
-                className="builder-card flex flex-col gap-6 border-r border-b border-line bg-surface p-6"
+                className="builder-card flex min-w-0 flex-col gap-6 border-r border-b border-line bg-surface p-5 sm:p-6"
               >
                 <div className="flex flex-col gap-3">
                   <span
@@ -594,15 +594,15 @@ export function HomePage({ locale }: { locale: Locale }) {
             {[...site.equipe, ...site.professores].map((p) => (
               <li
                 key={p.nome}
-                className="builder-card flex flex-col justify-between gap-4 border-r border-b border-line bg-surface p-6"
+                className="builder-card flex min-w-0 flex-col justify-between gap-4 border-r border-b border-line bg-surface p-5 sm:p-6"
               >
-                <div className="flex items-center gap-4">
+                <div className="flex min-w-0 items-center gap-4">
                   <img
                     loading="lazy"
                     decoding="async"
                     src={asset(p.foto)}
                     alt={p.nome}
-                    className="size-16 shrink-0 border border-line object-cover"
+                    className="size-14 shrink-0 border border-line object-cover sm:size-16"
                   />
                   <div className="flex min-w-0 flex-col gap-1">
                     <h3 className="text-base text-foreground">{p.nome}</h3>
@@ -610,15 +610,15 @@ export function HomePage({ locale }: { locale: Locale }) {
                   </div>
                 </div>
                 {p.links.length > 0 && (
-                  <div className="flex flex-col gap-1 border-t border-line-subtle pt-3 text-xs">
+                  <div className="flex min-w-0 flex-col gap-1 border-t border-line-subtle pt-3 text-xs">
                     {p.links.map((l) => (
                       <ExternalLink
                         newTab={t.newTab}
                         key={l}
                         href={l}
-                        className="inline-flex min-h-7 max-w-full items-center truncate font-heading text-ink-secondary"
+                        className="inline-flex min-h-7 w-full max-w-full items-center font-heading text-ink-secondary"
                       >
-                        {shortUrl(l)}
+                        <span className="truncate">{shortUrl(l)}</span>
                       </ExternalLink>
                     ))}
                   </div>
@@ -637,17 +637,17 @@ export function HomePage({ locale }: { locale: Locale }) {
             {site.parceiros.map((p) => (
               <li
                 key={p.nome}
-                className="builder-card flex flex-col justify-between gap-4 border-r border-b border-line bg-surface p-5"
+                className="builder-card flex min-w-0 flex-col justify-between gap-4 border-r border-b border-line bg-surface p-4 sm:p-5"
               >
-                <div className="flex flex-col gap-3">
+                <div className="flex min-w-0 flex-col gap-3">
                   <img
                     loading="lazy"
                     decoding="async"
                     src={asset(p.logo)}
                     alt=""
-                    className="size-14 border border-line-subtle bg-white object-contain p-1"
+                    className="size-12 border border-line-subtle bg-white object-contain p-1 sm:size-14"
                   />
-                  <div>
+                  <div className="min-w-0">
                     <h3 className="text-sm text-foreground">{p.nome}</h3>
                     <p className="mt-1 text-xs text-ink-muted">
                       {pick(locale, p.tipo, p.tipoEn)}
@@ -657,9 +657,9 @@ export function HomePage({ locale }: { locale: Locale }) {
                 <ExternalLink
                   newTab={t.newTab}
                   href={p.url}
-                  className="inline-flex min-h-7 max-w-full items-center truncate font-heading text-xs text-ink-secondary"
+                  className="inline-flex min-h-7 w-full max-w-full items-center font-heading text-xs text-ink-secondary"
                 >
-                  {shortUrl(p.url)}
+                  <span className="truncate">{shortUrl(p.url)}</span>
                 </ExternalLink>
               </li>
             ))}
@@ -667,21 +667,21 @@ export function HomePage({ locale }: { locale: Locale }) {
         </Secao>
 
         {/* Chamada final */}
-        <section aria-labelledby="cta-titulo" className="bg-builder-grid py-16 md:py-20">
-          <div className="mx-auto grid max-w-6xl items-center gap-10 px-6 md:grid-cols-[1fr_auto]">
-            <div data-scroll-reveal="" className="flex flex-col gap-5">
-              <h2 id="cta-titulo" className="text-3xl text-foreground md:text-5xl">
+        <section aria-labelledby="cta-titulo" className="bg-builder-grid py-12 sm:py-16 md:py-20">
+          <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 sm:gap-10 sm:px-6 md:grid-cols-[1fr_auto]">
+            <div data-scroll-reveal="" className="flex min-w-0 flex-col gap-5">
+              <h2 id="cta-titulo" className="text-2xl text-foreground sm:text-3xl md:text-5xl">
                 {t.cta.title}
               </h2>
-              <p className="max-w-xl text-base leading-relaxed text-ink-secondary sm:text-lg">
+              <p className="max-w-xl text-sm leading-relaxed text-ink-secondary sm:text-lg">
                 {t.cta.lead}
               </p>
-              <div className="flex flex-wrap gap-3 pt-2">
+              <div className="flex flex-col gap-2.5 pt-1 sm:flex-row sm:flex-wrap sm:gap-3 sm:pt-2">
                 <a
                   href={site.meetup}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={buttonVariants({ size: "lg" })}
+                  className={cn(buttonVariants({ size: "lg" }), "w-full sm:w-auto")}
                 >
                   <span>{t.cta.join}</span>
                   <ArrowSquareOutIcon aria-hidden="true" />
@@ -689,21 +689,21 @@ export function HomePage({ locale }: { locale: Locale }) {
                 </a>
                 <a
                   href={asset(locale === "en" ? "/en/links/" : "/links/")}
-                  className={buttonVariants({ size: "lg", variant: "outline" })}
+                  className={cn(buttonVariants({ size: "lg", variant: "outline" }), "w-full sm:w-auto")}
                 >
                   {t.cta.linksHub}
                 </a>
               </div>
             </div>
-            <div className="flex items-end gap-6">
+            <div className="flex items-end justify-center gap-6 sm:justify-start">
               <AwsBannerCluster className="hidden lg:grid" />
-              <div className="border border-line bg-white p-4">
+              <div className="border border-line bg-white p-3 sm:p-4">
                 <img
                   loading="lazy"
                   decoding="async"
                   src={asset(site.fotos.qrMeetup)}
                   alt={t.cta.qrAlt}
-                  className="size-44"
+                  className="size-40 sm:size-44"
                 />
               </div>
             </div>
@@ -711,8 +711,8 @@ export function HomePage({ locale }: { locale: Locale }) {
         </section>
       </main>
 
-      <footer className="border-t border-line bg-background py-12">
-        <div className="mx-auto flex max-w-6xl flex-col gap-6 px-6 text-sm text-ink-secondary">
+      <footer className="border-t border-line bg-background py-10 sm:py-12">
+        <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 text-sm text-ink-secondary sm:px-6">
           <AwsLockupBar
             program={t.hero.program}
             location={t.hero.location}

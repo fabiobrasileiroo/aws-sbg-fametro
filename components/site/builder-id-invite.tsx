@@ -30,8 +30,8 @@ export function BuilderIdInvite({ locale }: { locale: Locale }) {
       data-scroll-reveal=""
       className="swiss-frame grid border border-line bg-background lg:grid-cols-[1.35fr_0.65fr]"
     >
-      <div className="flex flex-col justify-between gap-8 border-b border-line p-6 sm:p-8 lg:border-r lg:border-b-0">
-        <div className="flex flex-col gap-6">
+      <div className="flex min-w-0 flex-col justify-between gap-6 border-b border-line p-4 sm:gap-8 sm:p-8 lg:border-r lg:border-b-0">
+        <div className="flex min-w-0 flex-col gap-5 sm:gap-6">
           <AwsLockupBar
             program="Builder ID"
             location={locale === "en" ? "Fametro invite" : "Convite Fametro"}
@@ -39,10 +39,10 @@ export function BuilderIdInvite({ locale }: { locale: Locale }) {
             className="w-fit"
           />
           <div className="flex flex-col gap-3">
-            <h2 id="builder-id-titulo" className="text-3xl leading-tight text-foreground sm:text-4xl">
+            <h2 id="builder-id-titulo" className="text-2xl leading-tight text-foreground sm:text-4xl">
               {t.builderId.title}
             </h2>
-            <p className="max-w-2xl text-base leading-relaxed text-ink-secondary">
+            <p className="max-w-2xl text-sm leading-relaxed text-ink-secondary sm:text-base">
               {t.builderId.lead}
             </p>
           </div>
@@ -53,7 +53,7 @@ export function BuilderIdInvite({ locale }: { locale: Locale }) {
             {t.builderId.steps.map((step) => (
               <li
                 key={step.n}
-                className="builder-card flex flex-col gap-2 border-r border-b border-line-subtle bg-surface p-4"
+                className="builder-card flex min-w-0 flex-col gap-2 border-r border-b border-line-subtle bg-surface p-4"
               >
                 <span className="font-heading text-xs text-accent-green-ink tabular-nums">
                   {step.n}
@@ -67,12 +67,12 @@ export function BuilderIdInvite({ locale }: { locale: Locale }) {
           </ol>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
           <a
             href={inviteUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className={buttonVariants({ size: "lg" })}
+            className={cn(buttonVariants({ size: "lg" }), "w-full sm:w-auto")}
           >
             <span>{t.builderId.cta}</span>
             <ArrowSquareOutIcon aria-hidden="true" />
@@ -81,7 +81,7 @@ export function BuilderIdInvite({ locale }: { locale: Locale }) {
           <button
             type="button"
             onClick={handleCopy}
-            className={cn(buttonVariants({ size: "lg", variant: "outline" }), "cursor-pointer")}
+            className={cn(buttonVariants({ size: "lg", variant: "outline" }), "w-full cursor-pointer sm:w-auto")}
           >
             {copied ? <CheckIcon aria-hidden="true" /> : <CopyIcon aria-hidden="true" />}
             <span>{copied ? t.builderId.copied : t.builderId.copy}</span>
@@ -89,7 +89,7 @@ export function BuilderIdInvite({ locale }: { locale: Locale }) {
           <a
             href={asset(site.fotos.qrBuilderId)}
             download="qr-aws-builder-id-fametro.png"
-            className={buttonVariants({ size: "lg", variant: "secondary" })}
+            className={cn(buttonVariants({ size: "lg", variant: "secondary" }), "w-full sm:w-auto")}
           >
             <DownloadSimpleIcon aria-hidden="true" />
             <span>{t.builderId.downloadQr}</span>
@@ -100,23 +100,23 @@ export function BuilderIdInvite({ locale }: { locale: Locale }) {
         </div>
       </div>
 
-      <div className="relative flex flex-col items-center justify-between gap-6 bg-surface p-6 sm:p-8">
-        <div className="flex w-full items-center justify-between border-b border-line-subtle pb-4">
-          <span className="font-heading text-xs text-ink-secondary">builder.aws.com</span>
+      <div className="relative flex min-w-0 flex-col items-center justify-between gap-6 bg-surface p-4 sm:p-8">
+        <div className="flex w-full min-w-0 items-center justify-between border-b border-line-subtle pb-4">
+          <span className="truncate font-heading text-xs text-ink-secondary">builder.aws.com</span>
           <AwsGlyphTile glyph="clover" color="green" className="size-8" />
         </div>
-        <div className="border border-line bg-white p-4">
+        <div className="border border-line bg-white p-3 sm:p-4">
           <img
             loading="lazy"
             decoding="async"
             src={asset(site.fotos.qrBuilderId)}
             alt={t.builderId.qrAlt}
-            className="size-48 sm:size-52"
+            className="size-44 sm:size-52"
           />
         </div>
-        <div className="flex w-full flex-col gap-1 border-t border-line-subtle pt-4">
+        <div className="flex w-full min-w-0 flex-col gap-1 border-t border-line-subtle pt-4">
           <p className="text-xs text-ink-secondary">{t.builderId.qrCaption}</p>
-          <p className="truncate font-heading text-xs text-ink-muted">
+          <p className="break-all font-heading text-xs text-ink-muted sm:truncate sm:break-normal">
             inviteId=eb327b38-4f21-4f4e-ab2c-5bc950a60885
           </p>
         </div>

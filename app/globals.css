@@ -276,6 +276,7 @@
   }
   body {
     @apply bg-background text-foreground;
+    overflow-x: clip;
   }
   h1, h2, h3 {
     @apply font-heading font-normal tracking-[-0.02em];
@@ -352,11 +353,9 @@
 
 @keyframes hero-arrive-in {
   from {
-    opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(12px);
   }
   to {
-    opacity: 1;
     transform: translateY(0);
   }
 }
@@ -553,11 +552,12 @@
   position: relative;
   display: grid;
   place-items: center;
-  width: min(360px, 78vw);
+  width: 100%;
+  max-width: 360px;
   aspect-ratio: 3 / 1;
   background: #5CB3FF;
   border: 1px solid var(--border-strong);
-  padding: 24px;
+  padding: 20px;
   cursor: pointer;
   transition:
     border-color 180ms var(--aws-arrive),
