@@ -69,11 +69,27 @@ export function LinksView({ locale }: LinksViewProps) {
       external: false,
     },
     {
-      title: isEn ? "Interactive slides (Dec 12)" : "Slides interativos (12/12)",
+      title: isEn ? "Interactive slides · Dec 12 Roundtable" : "Slides interativos · Roda de Conversa (12/12)",
       subtitle: isEn
-        ? "Presentation deck with mobile remote control"
-        : "Apresentação com controle pelo celular",
+        ? "18 slides on cloud, career and AWS certifications"
+        : "18 slides sobre nuvem, carreira e certificações AWS",
       url: asset("/slides/apresentacao_encontro_12_dezembro.html"),
+      external: false,
+    },
+    {
+      title: isEn ? "Interactive slides · Fametro Auditorium Talk" : "Slides interativos · Auditório da Fametro",
+      subtitle: isEn
+        ? "24 slides introducing the group, cloud, AI and certifications"
+        : "24 slides sobre nuvem, IA, o programa e como participar",
+      url: asset("/slides/apresentacao_auditorio_fametro.html"),
+      external: false,
+    },
+    {
+      title: isEn ? "Student Verification Guide (AWS Builder Center)" : "Guia de Verificação Estudantil (AWS Builder Center)",
+      subtitle: isEn
+        ? "8 slides showing how to unlock AWS Student Rewards"
+        : "8 slides com o passo a passo para liberar o Student Rewards",
+      url: asset("/slides/apresentacao_verificacao_estudantil.html"),
       external: false,
     },
     {

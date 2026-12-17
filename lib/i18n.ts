@@ -83,11 +83,14 @@ const pt = {
     photoCaption: "Primeira apresentação do grupo no auditório da Fametro.",
   },
   talks: {
-    title: "Slides interativos",
+    title: "Slides dos eventos",
     iframeTitle: "Apresentação:",
     slidesCount: "slides",
-    remoteNote: "Suporte a controle pelo celular via QR code dentro da apresentação.",
+    remoteNote: "Em tela cheia, a barra inferior recolhe sozinha e aparece ao passar o mouse embaixo. Suporte a controle pelo celular via QR code.",
     open: "Abrir slides",
+    pdf: "PDF",
+    preview: "Ver prévia",
+    previewing: "Na prévia",
     teaser: "Abrir teaser animado",
   },
   places: {
@@ -203,11 +206,14 @@ const en: Dictionary = {
     photoCaption: "First presentation of the group in the Fametro auditorium.",
   },
   talks: {
-    title: "Interactive slides",
+    title: "Event slides",
     iframeTitle: "Presentation:",
     slidesCount: "slides",
-    remoteNote: "Includes phone remote control via QR code inside the deck.",
+    remoteNote: "In fullscreen, the bottom bar auto-hides and appears on hover. Includes phone remote control via QR code.",
     open: "Open slides",
+    pdf: "PDF",
+    preview: "Preview",
+    previewing: "Previewing",
     teaser: "Open animated teaser",
   },
   places: {

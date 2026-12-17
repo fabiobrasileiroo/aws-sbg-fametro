@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Apresentação do Centro Universitário Fametro como sede proposta para o AWS Community Day Brasil 2027 Norte, com auditório para 1.300 pessoas e laboratórios de informática no 1º andar.">
 <title>AWS Community Day Brasil 2027 Norte · Sede Fametro (Manaus)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -807,11 +808,17 @@ html.is-fullscreen .chrome-dock {
 html.is-fullscreen.chrome-reveal .chrome-dock,
 :fullscreen .chrome-dock:hover,
 html.is-fullscreen .chrome-dock:hover,
-:fullscreen .chrome-dock:focus-within,
-html.is-fullscreen .chrome-dock:focus-within {
+:fullscreen .chrome-dock:has(:focus-visible),
+html.is-fullscreen .chrome-dock:has(:focus-visible) {
   transform: translateY(0);
   opacity: 1;
   pointer-events: auto;
+}
+:fullscreen.hide-cursor,
+:fullscreen.hide-cursor *,
+html.is-fullscreen.hide-cursor,
+html.is-fullscreen.hide-cursor * {
+  cursor: none !important;
 }
 
 /* ---- Interactive Swiss Tick-Ruler (inspiração x.com @flxrnc) ---- */
@@ -1356,6 +1363,7 @@ html.is-fullscreen .chrome-dock:focus-within {
   let singleKeys = true;
   let motionOn = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let hideDockTimer = null;
+  let hideCursorTimer = null;
   let pointerInsideDock = false;
 
   function isFullscreenNow() {
@@ -1394,6 +1402,17 @@ html.is-fullscreen .chrome-dock:focus-within {
     }, delay);
   }
 
+  function bumpCursor() {
+    document.documentElement.classList.remove('hide-cursor');
+    if (hideCursorTimer) clearTimeout(hideCursorTimer);
+    if (!isFullscreenNow()) return;
+    hideCursorTimer = window.setTimeout(() => {
+      if (isFullscreenNow() && !pointerInsideDock && !document.documentElement.classList.contains('chrome-reveal')) {
+        document.documentElement.classList.add('hide-cursor');
+      }
+    }, 2200);
+  }
+
   function syncFullscreen() {
     const fs = isFullscreenNow();
     document.documentElement.classList.toggle('is-fullscreen', fs);
@@ -1401,9 +1420,11 @@ html.is-fullscreen .chrome-dock:focus-within {
     btnFs.textContent = fs ? 'Sair tela cheia (F)' : 'Tela cheia (F)';
     if (!fs) {
       if (hideDockTimer) clearTimeout(hideDockTimer);
-      document.documentElement.classList.remove('chrome-reveal');
+      if (hideCursorTimer) clearTimeout(hideCursorTimer);
+      document.documentElement.classList.remove('chrome-reveal', 'hide-cursor');
     } else {
       document.documentElement.classList.remove('chrome-reveal');
+      bumpCursor();
     }
     requestAnimationFrame(fit);
   }
@@ -1492,6 +1513,7 @@ html.is-fullscreen .chrome-dock:focus-within {
   });
   window.addEventListener('pointermove', (e) => {
     if (!isFullscreenNow()) return;
+    bumpCursor();
     if (e.clientY >= window.innerHeight - 96) {
       showDock(true);
     } else if (!pointerInsideDock && document.documentElement.classList.contains('chrome-reveal')) {

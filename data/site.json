@@ -375,19 +375,30 @@
   "apresentacoes": [
     {
       "arquivo": "/slides/apresentacao_auditorio_fametro.html",
-      "titulo": "AWS Student Builder Group da Fametro: apresentação no auditório",
+      "pdf": "/slides/apresentacao_auditorio_fametro.pdf",
+      "titulo": "Apresentação no Auditório da Fametro",
       "descricao": "Apresentação de 20 minutos no auditório da Fametro sobre nuvem, IA, o programa, certificações e como participar.",
-      "tituloEn": "AWS Student Builder Group at Fametro: auditorium talk",
+      "tituloEn": "Fametro Auditorium Talk",
       "descricaoEn": "A 20-minute talk in the Fametro auditorium (in Portuguese): cloud, AI, the program, certifications, and how to join.",
       "slides": 24
     },
     {
       "arquivo": "/slides/apresentacao_encontro_12_dezembro.html",
+      "pdf": "/slides/apresentacao_encontro_12_dezembro.pdf",
       "titulo": "Roda de Conversa: Nuvem, Carreira e Certificações AWS",
       "descricao": "Encontro online com Guga na Nuvem (Golden Jacket) e Josilene Silva: bate-papo aberto sobre carreira, rotina de estudos e certificações AWS.",
       "tituloEn": "Roundtable: Cloud, Career and AWS Certifications",
       "descricaoEn": "Online meetup featuring Guga na Nuvem (Golden Jacket) and Josilene Silva: open roundtable on cloud careers, study routines, and AWS certifications.",
       "slides": 18
+    },
+    {
+      "arquivo": "/slides/apresentacao_verificacao_estudantil.html",
+      "pdf": "/slides/apresentacao_verificacao_estudantil.pdf",
+      "titulo": "Como se verificar no AWS Builder Center",
+      "descricao": "Passo a passo para estudantes verificarem a conta no AWS Builder Center e liberarem os benefícios do AWS Student Rewards.",
+      "tituloEn": "How to get verified on AWS Builder Center",
+      "descricaoEn": "Step-by-step guide for students to verify their AWS Builder Center account and unlock AWS Student Rewards benefits.",
+      "slides": 8
     }
   ],
   "fotos": {
