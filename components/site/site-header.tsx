@@ -1,21 +1,20 @@
 "use client"
 
+import { useEffect, useState } from "react"
 import { ListIcon } from "@phosphor-icons/react"
 
+import { AwsCheckerboard5x5, AwsMarkSquare } from "@/components/site/aws-builder-brand"
+import { ThemeToggle } from "@/components/site/theme-toggle"
 import { buttonVariants } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 import { type Locale, dictionaries, homePath, htmlLang, locales } from "@/lib/i18n"
 import { asset, nav, site } from "@/lib/site"
 import { cn } from "@/lib/utils"
 
-/**
- * Seletor PT | EN: cada idioma tem o próprio endereço ("/" e "/en/"), então são links, não botões.
- * Ao trocar, mantém a seção em que a pessoa está (#equipe, #certificacoes...).
- */
 function LanguageSwitch({ locale, className }: { locale: Locale; className?: string }) {
   const t = dictionaries[locale].header
   return (
-    <div role="group" aria-label={t.language} className={cn("flex border border-border", className)}>
+    <div role="group" aria-label={t.language} className={cn("flex border border-line", className)}>
       {locales.map((l) => (
         <a
           key={l}
@@ -29,7 +28,7 @@ function LanguageSwitch({ locale, className }: { locale: Locale; className?: str
           }}
           className={cn(
             buttonVariants({ variant: l === locale ? "default" : "ghost", size: "sm" }),
-            "min-w-10 font-heading uppercase"
+            "min-w-10 uppercase"
           )}
         >
           <span aria-hidden="true">{l}</span>
@@ -42,45 +41,101 @@ function LanguageSwitch({ locale, className }: { locale: Locale; className?: str
 
 export function SiteHeader({ locale }: { locale: Locale }) {
   const t = dictionaries[locale]
+  const [activeId, setActiveId] = useState<string | null>(null)
+
+  useEffect(() => {
+    const sections = nav
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null)
+    if (!sections.length) return
+    const io = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.find((entry) => entry.isIntersecting)
+        if (visible?.target.id) setActiveId(visible.target.id)
+      },
+      { rootMargin: "-25% 0px -65% 0px" }
+    )
+    sections.forEach((s) => io.observe(s))
+    return () => io.disconnect()
+  }, [])
+
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur">
-      <div className="mx-auto flex h-16 max-w-6xl items-center gap-4 px-4">
+    <header className="sticky top-0 z-40 border-b border-line bg-background">
+      <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-6">
         <a href="#inicio" className="flex min-w-0 items-center gap-3">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={asset("/kit/aws-logo.svg")} alt="" className="h-6 w-auto invert" />
-          <span className="font-heading text-sm font-semibold">{t.header.brand}</span>
+          <span className="flex shrink-0 border border-line">
+            <AwsMarkSquare className="size-8" />
+            <AwsCheckerboard5x5 className="size-8" />
+          </span>
+          <span className="truncate font-heading text-sm font-normal text-foreground">
+            {t.header.brand}
+          </span>
         </a>
-        <nav aria-label={t.header.sections} className="ml-auto hidden lg:block">
-          <ul className="flex items-center gap-1">
-            {nav.map((id) => (
-              <li key={id}>
-                <a href={`#${id}`} className={buttonVariants({ variant: "ghost", size: "sm" })}>
-                  {t.nav[id]}
-                </a>
-              </li>
-            ))}
+        <nav aria-label={t.header.sections} className="ml-auto hidden xl:block">
+          <ul className="flex items-center gap-0.5">
+            {nav.map((id) => {
+              const isActive = activeId === id
+              return (
+                <li key={id}>
+                  <a
+                    href={`#${id}`}
+                    aria-current={isActive ? "location" : undefined}
+                    className={cn(
+                      buttonVariants({ variant: "ghost", size: "sm" }),
+                      isActive && "border-b-2 border-b-aws-orange text-foreground"
+                    )}
+                  >
+                    {t.nav[id]}
+                  </a>
+                </li>
+              )
+            })}
           </ul>
         </nav>
-        <LanguageSwitch locale={locale} className="ml-auto shrink-0 lg:ml-0" />
-        <a href={site.meetup} target="_blank" rel="noopener noreferrer" className={cn(buttonVariants(), "hidden lg:inline-flex")}>
-          {t.header.joinMeetup}<span className="sr-only">{t.newTab}</span>
+        <div className="ml-auto flex shrink-0 items-center gap-2 xl:ml-0">
+          <ThemeToggle locale={locale} />
+          <LanguageSwitch locale={locale} />
+        </div>
+        <a
+          href={site.meetup}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={cn(buttonVariants({ size: "sm" }), "hidden lg:inline-flex")}
+        >
+          {t.header.joinMeetup}
+          <span className="sr-only">{t.newTab}</span>
         </a>
         <Sheet>
-          <SheetTrigger className={cn(buttonVariants({ variant: "outline", size: "icon" }), "shrink-0 lg:hidden")} aria-label={t.header.openMenu}>
+          <SheetTrigger
+            className={cn(buttonVariants({ variant: "outline", size: "icon" }), "shrink-0 xl:hidden")}
+            aria-label={t.header.openMenu}
+          >
             <ListIcon />
           </SheetTrigger>
-          <SheetContent side="right">
-            <SheetHeader>
-              <SheetTitle>{t.header.menu}</SheetTitle>
+          <SheetContent side="right" className="border-line bg-background">
+            <SheetHeader className="border-b border-line-subtle pb-4">
+              <SheetTitle className="font-heading text-base font-normal text-foreground">
+                {t.header.menu}
+              </SheetTitle>
             </SheetHeader>
-            <nav aria-label={t.header.sections} className="flex flex-col gap-1 px-4">
+            <nav aria-label={t.header.sections} className="flex flex-col gap-1 px-4 pt-4">
               {nav.map((id) => (
-                <a key={id} href={`#${id}`} className={buttonVariants({ variant: "ghost" })}>
+                <a
+                  key={id}
+                  href={`#${id}`}
+                  className={cn(buttonVariants({ variant: "ghost" }), "justify-start")}
+                >
                   {t.nav[id]}
                 </a>
               ))}
-              <a href={site.meetup} target="_blank" rel="noopener noreferrer" className={cn(buttonVariants(), "mt-4")}>
-                {t.header.joinMeetup}<span className="sr-only">{t.newTab}</span>
+              <a
+                href={site.meetup}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={cn(buttonVariants(), "mt-4 justify-center")}
+              >
+                {t.header.joinMeetup}
+                <span className="sr-only">{t.newTab}</span>
               </a>
             </nav>
           </SheetContent>

@@ -1,5 +1,6 @@
 {
   "meetup": "https://www.meetup.com/aws-sbg-at-fametro-university-center-sede-main-campus/",
+  "builderInvite": "https://builder.aws.com?inviteId=eb327b38-4f21-4f4e-ab2c-5bc950a60885",
   "lider": {
     "nome": "Fábio Henrique Mendes Brasileiro",
     "links": [
@@ -159,8 +160,8 @@
     "titulo_en": "Roundtable: Cloud, Career and AWS Certifications",
     "data": "Sábado, 12 de dezembro • 14h às 17h (Manaus) • 15h às 18h (Brasília)",
     "data_en": "Saturday, December 12 • 2 PM to 5 PM (Manaus) • 3 PM to 6 PM (Brasília)",
-    "descricao": "Encontro online de 3 horas com Guga na Nuvem (Golden Jacket) e Josilene Silva: duas palestras completas de 1h, intervalo e super roda de conversa aberta sobre carreira e certificações AWS.",
-    "descricao_en": "3-hour online event featuring Guga na Nuvem (Golden Jacket) and Josilene Silva: two full 1-hour talks, a break, and an open roundtable on cloud careers and AWS certifications.",
+    "descricao": "Encontro online de 3 horas com Guga na Nuvem (Golden Jacket) e Josilene Silva: duas palestras de 1h, intervalo e roda de conversa aberta sobre carreira e certificações AWS.",
+    "descricao_en": "3-hour online event featuring Guga na Nuvem (Golden Jacket) and Josilene Silva: two 1-hour talks, a break, and an open roundtable on cloud careers and AWS certifications.",
     "meetup_url": "https://www.meetup.com/aws-sbg-at-fametro-university-center-sede-main-campus/events/317539909/",
     "cronograma": [
       {
@@ -276,8 +277,8 @@
           "Arquiteto AWS",
           "Criador de Conteúdo"
         ],
-        "bio": "Arquiteto de Soluções com mais de 10 anos de experiência em computação em nuvem e detentor da prestigiada jaqueta dourada da AWS (AWS Golden Jacket, tendo conquistado todas as 12 certificações ativas da AWS). É AWS Community Builder e criador do canal Guga na Nuvem, referência nacional em arquitetura, práticas de mercado e preparação para certificações.",
-        "bioEn": "Solutions Architect with over 10 years of experience in cloud computing and holder of the prestigious AWS Golden Jacket (having achieved all 12 active AWS certifications). AWS Community Builder and creator of the Guga na Nuvem channel, a national reference in cloud architecture, market practices, and certification guidance.",
+        "bio": "Arquiteto de Soluções com mais de 10 anos de experiência em computação em nuvem e detentor da AWS Golden Jacket (todas as 12 certificações ativas da AWS). É AWS Community Builder e criador do canal Guga na Nuvem, focado em arquitetura, prática de mercado e preparação para certificações.",
+        "bioEn": "Solutions Architect with over 10 years of experience in cloud computing and holder of the AWS Golden Jacket (all 12 active AWS certifications). AWS Community Builder and creator of the Guga na Nuvem channel, focused on architecture, market practices, and certification prep.",
         "palestra": "Novidades direto do AWS re:Invent: carreira, prática e certificações",
         "palestraEn": "News straight from AWS re:Invent: career, hands-on and certifications",
         "palestraStatus": "confirmada",
@@ -374,10 +375,10 @@
   "apresentacoes": [
     {
       "arquivo": "/slides/apresentacao_auditorio_fametro.html",
-      "titulo": "AWS Student Builder Group da Fametro - Apresentação no Auditório",
-      "descricao": "Apresentação de 20 minutos no auditório da Fametro: nuvem, IA, o programa, certificações e como participar.",
-      "tituloEn": "AWS Student Builder Group at Fametro - Auditorium talk",
-      "descricaoEn": "A 20-minute talk in the Fametro auditorium (in Portuguese): cloud, AI, the program, certifications and how to join.",
+      "titulo": "AWS Student Builder Group da Fametro: apresentação no auditório",
+      "descricao": "Apresentação de 20 minutos no auditório da Fametro sobre nuvem, IA, o programa, certificações e como participar.",
+      "tituloEn": "AWS Student Builder Group at Fametro: auditorium talk",
+      "descricaoEn": "A 20-minute talk in the Fametro auditorium (in Portuguese): cloud, AI, the program, certifications, and how to join.",
       "slides": 24
     },
     {
@@ -392,6 +393,30 @@
   "fotos": {
     "auditorio": "/img/fotos/auditorio-fametro-apresentacao.jpg",
     "poster": "/img/fotos/poster-teaser.jpg",
-    "qrMeetup": "/img/fotos/qr-meetup-aws-sbg-fametro.png"
+    "qrMeetup": "/img/fotos/qr-meetup-aws-sbg-fametro.png",
+    "qrBuilderId": "/img/fotos/qr-builder-id-fametro.png",
+    "galeriaFametro": [
+      {
+        "src": "/img/fotos/estande-toalha-aws-fametro.jpg",
+        "alt": "Estande oficial da AWS montado dentro do auditório da Fametro com AWS Builder Center aberto",
+        "altEn": "Official AWS booth inside the Fametro auditorium with AWS Builder Center open",
+        "legenda": "Estande AWS no Auditório Dr. Wellington Lins.",
+        "legendaEn": "AWS booth inside Dr. Wellington Lins Auditorium."
+      },
+      {
+        "src": "/img/fotos/alunos-estande-aws-qr.jpg",
+        "alt": "Estudantes da Fametro escaneando QR code da AWS no celular ao redor do estande no auditório",
+        "altEn": "Fametro students scanning the AWS QR code at the auditorium booth",
+        "legenda": "Estudantes ativando o AWS Builder Center no local.",
+        "legendaEn": "Students activating AWS Builder Center on site."
+      },
+      {
+        "src": "/img/fotos/auditorio-palco-lotado-hd.jpg",
+        "alt": "Auditório Dr. Wellington Lins lotado com visão do palco, projeção e plateia na Fametro",
+        "altEn": "Dr. Wellington Lins Auditorium packed during a tech event at Fametro",
+        "legenda": "Plenária do Auditório Dr. Wellington Lins na Fametro.",
+        "legendaEn": "Full auditorium during an event at Fametro."
+      }
+    ]
   }
 }

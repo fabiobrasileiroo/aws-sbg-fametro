@@ -14,4 +14,4 @@ export function shortUrl(url: string) {
 }
 
 /** Seções do menu (o texto de cada uma está no dicionário do idioma, em nav). */
-export const nav = ["sobre", "apresentacoes", "evento", "certificacoes", "equipe", "parceiros"] as const
+export const nav = ["builder-id", "sobre", "apresentacoes", "evento", "certificacoes", "equipe", "parceiros"] as const
