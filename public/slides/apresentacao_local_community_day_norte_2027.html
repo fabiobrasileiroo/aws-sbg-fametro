@@ -72,9 +72,13 @@ html, body {
   outline-offset: 2px;
 }
 
+:root {
+  --dock-h: 84px;
+}
+
 .viewport {
   position: fixed;
-  inset: 0 0 84px 0;
+  inset: 0 0 var(--dock-h) 0;
   display: grid;
   place-items: center;
   overflow: hidden;
@@ -782,6 +786,8 @@ html.is-fullscreen .viewport {
   right: 0;
   bottom: 0;
   z-index: 25;
+  background: #000000;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
   transition: transform 220ms var(--arrive), opacity 180ms ease-out;
 }
 .fs-hover-zone {
@@ -830,6 +836,7 @@ html.is-fullscreen.hide-cursor * {
 }
 .ruler button {
   position: relative;
+  min-width: 0;
   border: 0;
   border-right: 1px solid rgba(255, 255, 255, 0.14);
   background: transparent;
@@ -847,18 +854,37 @@ html.is-fullscreen.hide-cursor * {
   box-shadow: inset 0 -2px 0 var(--orange);
 }
 
-/* ---- Controls Bar ---- */
+/* ---- Controls Bar (flex-shrink:0 estrito + layout responsivo em 2 faixas no celular retrato) ---- */
 .controls {
-  height: 56px;
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 16px;
+  background: #000000;
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+}
+.controls-nav {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 0 16px;
-  background: #000000;
-  border-top: 1px solid rgba(255, 255, 255, 0.22);
-  overflow-x: auto;
+  flex: 0 0 auto;
 }
+.controls-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.controls-tools::-webkit-scrollbar { display: none; }
 .controls button {
+  flex: 0 0 auto;
   font: 400 13px/1 var(--font-mono);
   color: #FFFFFF;
   background: transparent;
@@ -882,13 +908,51 @@ html.is-fullscreen.hide-cursor * {
   border-color: #FFFFFF;
 }
 .controls .count {
+  flex: 0 0 auto;
   font: 400 13px/1 var(--font-mono);
   font-variant-numeric: tabular-nums;
   color: #BDBDBD;
-  min-width: 72px;
+  min-width: 68px;
   text-align: center;
+  white-space: nowrap;
 }
-.controls .spacer { flex: 1; }
+
+@media (max-width: 860px) {
+  .kbd-hint { display: none; }
+  .controls {
+    gap: 8px;
+    padding: 8px 10px;
+  }
+  .controls button {
+    font-size: 12px;
+    padding: 0 10px;
+  }
+}
+
+@media (max-width: 640px) and (min-height: 500px) {
+  :root {
+    --dock-h: 126px;
+  }
+  .controls {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding: 8px 10px 10px;
+  }
+  .controls-nav {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .controls-nav button {
+    min-width: 96px;
+  }
+  .controls-tools {
+    width: 100%;
+    padding-top: 6px;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    gap: 6px;
+  }
+}
 
 /* ---- Panels ---- */
 .panel {
@@ -903,8 +967,8 @@ html.is-fullscreen.hide-cursor * {
 }
 .panel[hidden] { display: none; }
 .panel h2 { font: 400 20px/1.2 var(--font-mono); margin: 0 0 16px; }
-.panel--notes { right: 16px; bottom: 96px; width: min(560px, 92vw); font: 400 16px/1.55 var(--font-sans); color: #E4E4E7; }
-.panel--overview { inset: 24px 24px 104px 24px; }
+.panel--notes { right: 16px; bottom: calc(var(--dock-h) + 12px); width: min(560px, 92vw); font: 400 16px/1.55 var(--font-sans); color: #E4E4E7; }
+.panel--overview { inset: 16px 16px calc(var(--dock-h) + 16px) 16px; }
 .overview-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
 .overview-grid button {
   width: 100%;
@@ -1312,17 +1376,20 @@ html.is-fullscreen.hide-cursor * {
     <button type="button" aria-label="Ir para slide 01: AWS Community Day Brasil 2027 Norte">01</button><button type="button" aria-label="Ir para slide 02: De Belém para Manaus em 2027">02</button><button type="button" aria-label="Ir para slide 03: Alinhamento inicial feito na Fametro">03</button><button type="button" aria-label="Ir para slide 04: Auditório Dr. Wellington Lins (1º andar)">04</button><button type="button" aria-label="Ir para slide 05: Ativação AWS já testada no auditório">05</button><button type="button" aria-label="Ir para slide 06: Laboratórios distribuídos em três pavimentos">06</button><button type="button" aria-label="Ir para slide 07: Hall de entrada e circulação entre unidades">07</button><button type="button" aria-label="Ir para slide 08: Como o Community Day funciona no campus">08</button><button type="button" aria-label="Ir para slide 09: Operação conjunta em Manaus">09</button><button type="button" aria-label="Ir para slide 10: Próximos passos com a AWS">10</button>
   </nav>
   <nav class="controls" aria-label="Controles da apresentação">
-    <button id="btn-prev" type="button" aria-label="Slide anterior">Anterior</button>
-    <span id="count" class="count">01 / 10</span>
-    <button id="btn-next" type="button" aria-label="Próximo slide">Próximo</button>
-    <span class="spacer"></span>
-    <button id="btn-overview" type="button" aria-pressed="false">Visão geral (O)</button>
-    <button id="btn-notes" type="button" aria-pressed="false">Notas (N)</button>
-    <button id="btn-theme" type="button">Contraste (T)</button>
-    <button id="btn-motion" type="button" aria-pressed="true">Motion: on</button>
-    <button id="btn-keys" type="button" aria-pressed="true">Atalhos: on</button>
-    <button id="btn-fs" type="button" aria-pressed="false">Tela cheia (F)</button>
-    <button id="btn-print" type="button">Imprimir PDF</button>
+    <div class="controls-nav">
+      <button id="btn-prev" type="button" aria-label="Slide anterior">Anterior</button>
+      <span id="count" class="count">01 / 10</span>
+      <button id="btn-next" type="button" aria-label="Próximo slide">Próximo</button>
+    </div>
+    <div class="controls-tools">
+      <button id="btn-overview" type="button" aria-pressed="false">Visão geral<span class="kbd-hint"> (O)</span></button>
+      <button id="btn-notes" type="button" aria-pressed="false">Notas<span class="kbd-hint"> (N)</span></button>
+      <button id="btn-theme" type="button">Contraste<span class="kbd-hint"> (T)</span></button>
+      <button id="btn-motion" type="button" aria-pressed="true">Motion: on</button>
+      <button id="btn-keys" type="button" aria-pressed="true">Atalhos: on</button>
+      <button id="btn-fs" type="button" aria-pressed="false">Tela cheia<span class="kbd-hint"> (F)</span></button>
+      <button id="btn-print" type="button">Imprimir PDF</button>
+    </div>
   </nav>
 </div>
 <aside id="panel-notes" class="panel panel--notes" role="dialog" aria-label="Notas do apresentador" hidden>
@@ -1417,7 +1484,9 @@ html.is-fullscreen.hide-cursor * {
     const fs = isFullscreenNow();
     document.documentElement.classList.toggle('is-fullscreen', fs);
     btnFs.setAttribute('aria-pressed', String(fs));
-    btnFs.textContent = fs ? 'Sair tela cheia (F)' : 'Tela cheia (F)';
+    btnFs.innerHTML = fs
+      ? 'Sair tela cheia<span class="kbd-hint"> (F)</span>'
+      : 'Tela cheia<span class="kbd-hint"> (F)</span>';
     if (!fs) {
       if (hideDockTimer) clearTimeout(hideDockTimer);
       if (hideCursorTimer) clearTimeout(hideCursorTimer);
